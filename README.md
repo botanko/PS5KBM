@@ -4,9 +4,25 @@
 
 PS5KBM is a free, open-source Windows app that turns keyboard and mouse input into a virtual DualSense controller for PS5 Remote Play. No capture card, console modification, or extra hardware.
 
-[**Download for Windows**](https://github.com/botanko/PS5KBM/releases/latest) · [Quick start](#quick-start) · [Network requirements](#network-requirements)
+[**Download for Windows**](https://github.com/botanko/PS5KBM/releases/latest) · [Video guide](#video-guide) · [Quick start](#quick-start) · [Network requirements](#network-requirements)
 
 ![PS5KBM mapper with the 3D DualSense preview](docs/screenshot-map.jpg)
+
+## Video guide
+
+[![Watch the PS5KBM video guide: GTA 6 on PS5 with keyboard and mouse](https://i.ytimg.com/vi/oC2CWrxpBDQ/maxresdefault.jpg)](https://youtu.be/oC2CWrxpBDQ)
+
+**Watch: [GTA 6 on PS5 with Keyboard & Mouse (No Adapter, FREE)](https://youtu.be/oC2CWrxpBDQ)** — a complete walkthrough from download to gameplay.
+
+The video covers:
+
+- Downloading and extracting PS5KBM on Windows.
+- Enabling Remote Play on the PS5 and pairing it with chiaki-ng using the 8-digit PIN.
+- Choosing **Full stream** or **Controls-only**.
+- Setting up keyboard and mouse mappings, including aim tuning.
+- Playing GTA 6 on PS5 with no adapter, capture card, or console modification.
+
+The same setup works for any PS5 game — only the in-game mappings need adjusting.
 
 ## What it does
 
