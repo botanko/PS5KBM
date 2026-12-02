@@ -1,0 +1,52 @@
+PS5KBM THIRD-PARTY NOTICES
+==========================
+
+This portable bundle includes the following third-party open-source
+projects. They are separate programs distributed alongside PS5KBM, not
+merged into the PS5KBM executable.
+
+1. chiaki-ng 1.10.1
+   Location: chiaki-ng-Win\
+   Copyright: the chiaki-ng contributors.
+   License: GNU Affero General Public License, version 3 (AGPLv3).
+            The full license text is in licenses\chiaki-ng-COPYING.txt.
+   Source:  https://github.com/chiaki-ng/chiaki-ng
+   Version: 1.10.1 (Windows x64 portable build).
+   Changes: none. The bundled chiaki.exe and its libraries are unmodified.
+   Source: The complete corresponding source for chiaki-ng 1.10.1 is
+   available from the upstream project at:
+     https://github.com/chiaki-ng/chiaki-ng/releases/tag/v1.10.1
+   PS5KBM does not modify chiaki-ng. See SOURCE-OFFER.txt for details.
+
+2. MyInput
+   Location: MyInput_Windows\
+   Copyright: the MyInput contributors.
+   License: MIT. The full license text is in licenses\myinput-LICENSE.txt.
+   Source:  https://github.com/thisismypassport/myinput
+
+3. Microsoft Edge WebView2
+   The PS5KBM executable embeds the Microsoft.Web.WebView2 SDK wrappers and
+   WebView2Loader.dll. The optional runtime\WebView2 folder contains the
+   Microsoft Edge WebView2 Fixed Version Runtime.
+   Copyright: Microsoft Corporation.
+   License and terms: https://learn.microsoft.com/microsoft-edge/webview2/
+   The SDK license and notices are in licenses\webview2-LICENSE.txt and
+   licenses\webview2-NOTICE.txt, and in vendor\webview2\sdk\ in the source
+   tree.
+
+4. Three.js r160
+   Location: embedded in the interface (web\vendor\three.module.js).
+   Copyright: Three.js Authors.
+   License: MIT. The full license text is in licenses\three-LICENSE.txt.
+   Source:  https://github.com/mrdoob/three.js
+
+Trademarks
+----------
+PlayStation, PS5 and DualSense are trademarks or registered trademarks of
+Sony Interactive Entertainment. GTA and Grand Theft Auto are trademarks of
+Take-Two Interactive. PS5KBM is an independent community utility and is not
+affiliated with, endorsed by, or sponsored by Sony or Take-Two.
+
+PS5KBM itself is released under the MIT License (see LICENSE.txt) and is
+provided free of charge, without warranty, for personal use. Use it only with
+accounts and consoles you own or are authorized to use.

@@ -1,0 +1,19 @@
+PS5KBM SOURCE AND LICENSE
+
+PS5KBM itself is released under the MIT License. The full text is in the
+LICENSE file in the repository root and in LICENSE.txt in this bundle.
+
+Bundled third-party programs keep their own licenses:
+
+  chiaki-ng 1.10.1        GNU AGPLv3   licenses\chiaki-ng-COPYING.txt
+  MyInput                 MIT          licenses\myinput-LICENSE.txt
+  Microsoft WebView2 SDK  Microsoft    licenses\webview2-LICENSE.txt
+                                       licenses\webview2-NOTICE.txt
+  Three.js r160           MIT          licenses\three-LICENSE.txt
+
+chiaki-ng 1.10.1 is bundled unmodified. Its complete corresponding source
+is available from the upstream project at:
+
+  https://github.com/chiaki-ng/chiaki-ng/releases/tag/v1.10.1
+
+PS5KBM does not modify chiaki-ng.

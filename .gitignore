@@ -1,0 +1,37 @@
+# Build output
+/build/
+dist/
+plugin/build/*/obj/
+plugin/build/*/obj.obj
+plugin/build/*/*.pdb
+plugin/probe/
+plugin/test_*.ps1
+plugin/move_mouse.ps1
+runtime/WebView2/
+tools/__pycache__/
+*.pyc
+
+# Large third-party tool bundles (download separately, see docs/BUILDING.md)
+vendor/webview2/runtime/
+vendor/webview2/downloads/
+vendor/webview2/sdk/build/
+vendor/chiaki-ng-Win/
+vendor/MyInput_Windows/
+
+# Release archives
+*.rar
+*.7z
+
+# Logs and local test configs
+*.log
+Logs/
+*.bak
+probe.ini
+
+# IDE / OS noise
+.vs/
+bin/
+obj/
+Thumbs.db
+desktop.ini
+.DS_Store

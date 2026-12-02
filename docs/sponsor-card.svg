@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="225" viewBox="0 0 600 225" role="img" aria-labelledby="sponsorCardTitle sponsorCardDesc">
+  <title id="sponsorCardTitle">Sponsor Botanko on GitHub Sponsors</title>
+  <desc id="sponsorCardDesc">Support PS5KBM and Botanko's open-source work at github.com/sponsors/botanko</desc>
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#161b22"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="sponsorPink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#db61a2"/>
+      <stop offset="1" stop-color="#bf3989"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="598" height="223" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="598" height="223" rx="16" fill="url(#cardBg)" stroke="#30363d" stroke-width="2"/>
+
+  <g clip-path="url(#cardClip)">
+    <ellipse cx="530" cy="16" rx="190" ry="130" fill="#db61a2" opacity="0.10"/>
+    <path d="M8 14.25l.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002ZM4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.58 20.58 0 0 0 8 13.393a20.58 20.58 0 0 0 3.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 0 1-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5Z" transform="translate(472 46) scale(5.4)" fill="#db61a2" opacity="0.13"/>
+  </g>
+
+  <g transform="translate(32 28) scale(1.85)" fill="#e6edf3">
+    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+  </g>
+
+  <text x="96" y="57" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.5" fill="#e6edf3">Sponsor Botanko</text>
+  <text x="96" y="80" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e">@botanko on GitHub Sponsors</text>
+
+  <line x1="32" y1="100" x2="568" y2="100" stroke="#21262d" stroke-width="1"/>
+
+  <text x="32" y="130" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="14.5" fill="#c9d1d9">Support PS5KBM and Botanko's open-source work.</text>
+  <text x="32" y="152" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Monthly or one-time · secure checkout by GitHub</text>
+
+  <rect x="32" y="168" width="172" height="36" rx="9" fill="url(#sponsorPink)"/>
+  <path d="M8 14.25l.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002ZM4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.58 20.58 0 0 0 8 13.393a20.58 20.58 0 0 0 3.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 0 1-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5Z" transform="translate(50 177) scale(1.15)" fill="#ffffff"/>
+  <text x="76" y="191" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Sponsor</text>
+
+  <text x="568" y="191" text-anchor="end" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">github.com/sponsors/botanko</text>
+</svg>

@@ -1,0 +1,31 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Build mouseaim plugin
+        shell: pwsh
+        run: ./plugin/build_plugin.ps1
+
+      - name: Build PS5KBM.exe
+        shell: pwsh
+        run: ./build.ps1 -SkipTools
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PS5KBM-exe
+          path: |
+            dist/PS5KBM.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PS5KBM — model preview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { color-scheme: dark; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#0b0b10; color:#e8e8f0; font-family: "Segoe UI", system-ui, sans-serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; width:100%; height:100%; }
+  .hud { position:fixed; left:16px; top:16px; background:rgba(18,18,26,.8); border:1px solid #2a2a3a; border-radius:10px; padding:10px 14px; font-size:12px; line-height:1.5; backdrop-filter: blur(10px); max-width:340px; }
+  .hud b { color:#a78bfa; }
+  .hud code { color:#7dd3fc; }
+  .right { position:fixed; right:16px; top:16px; background:rgba(18,18,26,.8); border:1px solid #2a2a3a; border-radius:10px; padding:10px 14px; font-size:12px; line-height:1.6; }
+  .right label { display:block; cursor:pointer; }
+  .hint { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); font-size:11px; color:#8a8a9a; background:rgba(18,18,26,.7); padding:6px 12px; border-radius:999px; border:1px solid #262636; }
+  .err { position:fixed; inset:0; display:none; place-items:center; background:#0b0b10; color:#fca5a5; font-size:14px; padding:30px; text-align:center; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <div><b>Click the controller</b> to log the 3D point (for button anchors).</div>
+  <div>last: <code id="pt">—</code></div>
+  <div>normal: <code id="nrm">—</code></div>
+  <div>mesh: <code id="mat">—</code></div>
+  <div style="margin-top:6px;color:#8a8a9a">Keys: <b>1</b> front · <b>2</b> back · <b>3</b> top · <b>R</b> reset · <b>G</b> grid</div>
+</div>
+<div class="right">
+  <label><input type="checkbox" id="pick" checked> pick mode</label>
+  <label><input type="checkbox" id="wire"> wireframe</label>
+  <label><input type="checkbox" id="spin"> auto-rotate</label>
+  <label><input type="checkbox" id="grid" checked> grid</label>
+  <label><input type="checkbox" id="debug"> debug colors</label>
+  <label><input type="checkbox" id="flipv"> flip UV V</label>
+  <label style="margin-top:6px">body tint <input type="color" id="bodyTint" value="#3a3a44" style="width:38px;height:22px;vertical-align:middle;background:none;border:0;padding:0"></label>
+  <label>buttons tint <input type="color" id="btnTint" value="#c8c8d0" style="width:38px;height:22px;vertical-align:middle;background:none;border:0;padding:0"></label>
+  <label><input type="checkbox" id="tint" checked> apply tint</label>
+</div>
+<div class="hint">drag = orbit · wheel = zoom · right-drag = pan</div>
+<div class="err" id="err"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const app = document.getElementById('app');
+const errEl = document.getElementById('err');
+function fail(msg) { errEl.style.display = 'grid'; errEl.textContent = msg; console.error(msg); }
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0b10);
+scene.fog = new THREE.Fog(0x0b0b10, 3.4, 7);
+
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 30);
+camera.position.set(0, 0.22, 1.55);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.0, 0.02);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.minDistance = 0.8;
+controls.maxDistance = 3.2;
+controls.enablePan = true;
+controls.panSpeed = 0.6;
+controls.rotateSpeed = 0.8;
+controls.zoomSpeed = 0.8;
+
+// lighting: soft studio look
+scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x15151f, 1.15));
+const key = new THREE.DirectionalLight(0xffffff, 3.2);
+key.position.set(-2.2, 3.2, 3.2);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.left = -1.5; key.shadow.camera.right = 1.5;
+key.shadow.camera.top = 1.5; key.shadow.camera.bottom = -1.5;
+key.shadow.camera.near = 0.1; key.shadow.camera.far = 10;
+key.shadow.bias = -0.0006;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x8b5cf6, 2.2);
+rim.position.set(2.4, 1.2, -2.6);
+scene.add(rim);
+const fill = new THREE.DirectionalLight(0x93c5fd, 0.7);
+fill.position.set(-2.4, -1.2, 1.8);
+scene.add(fill);
+
+// ground
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(6, 64),
+  new THREE.MeshStandardMaterial({ color: 0x121218, roughness: 0.9, metalness: 0.0 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.62;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const grid = new THREE.GridHelper(6, 30, 0x2a2a3a, 0x1a1a24);
+grid.position.y = -0.615;
+scene.add(grid);
+
+const marker = new THREE.Mesh(
+  new THREE.SphereGeometry(0.012, 16, 12),
+  new THREE.MeshBasicMaterial({ color: 0xff3366, depthTest: false })
+);
+marker.renderOrder = 99;
+marker.visible = false;
+scene.add(marker);
+
+let model = null;
+let pickMode = true;
+const originalMats = [];
+const debugColors = [0xff3366, 0x33ff88, 0x3388ff, 0xffaa00, 0xaa66ff];
+const raycaster = new THREE.Raycaster();
+const ptr = new THREE.Vector2();
+let down = null;
+const highlights = new Map();
+let hovered = null;
+let selected = null;
+
+const glowMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uColor: { value: new THREE.Color(0x9b6bff) },
+    uOpacity: { value: 0.5 },
+    uRim: { value: 1.0 },
+    uOffset: { value: 0.006 },
+    uPulse: { value: 0.0 },
+  },
+  vertexShader: `
+    uniform float uOffset;
+    varying vec3 vN;
+    varying vec3 vV;
+    void main() {
+      vec3 p = position + normal * uOffset;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      vN = normalize(normalMatrix * normal);
+      vV = normalize(-mv.xyz);
+      gl_Position = projectionMatrix * mv;
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uColor;
+    uniform float uOpacity;
+    uniform float uRim;
+    uniform float uPulse;
+    varying vec3 vN;
+    varying vec3 vV;
+    void main() {
+      float ndv = abs(dot(normalize(vN), normalize(vV)));
+      float rim = pow(1.0 - ndv, 2.2);
+      float a = uOpacity * (0.55 + 0.45 * uPulse) + rim * uRim * (0.55 + 0.45 * uPulse);
+      gl_FragColor = vec4(uColor * (0.85 + rim * 1.6), a);
+    }
+  `,
+  transparent: true,
+  depthWrite: false,
+  depthTest: true,
+  blending: THREE.AdditiveBlending,
+  side: THREE.FrontSide,
+});
+
+function setHighlight(name, on, isSelected = false) {
+  const o = highlights.get(name);
+  if (!o) return;
+  o.visible = on;
+  if (on) {
+    const mat = glowMat.clone();
+    mat.uniforms.uColor.value = new THREE.Color(isSelected ? 0xa78bfa : 0x7c5cff);
+    mat.uniforms.uOpacity.value = isSelected ? 0.75 : 0.32;
+    mat.uniforms.uRim.value = isSelected ? 1.35 : 0.7;
+    o.material = mat;
+  }
+  requestRender();
+}
+
+new GLTFLoader().load('./assets/dualsense.glb', (gltf) => {
+  model = gltf.scene;
+  // center + normalize to ~1 unit wide
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const s = 1 / size.x;
+  model.scale.setScalar(s);
+  model.position.set(-center.x * s, -center.y * s, -center.z * s);
+  model.traverse((o) => {
+    if (!o.isMesh) return;
+    if (o.name.startsWith('HL_')) {
+      const key = o.name.slice(3);
+      o.castShadow = false;
+      o.receiveShadow = false;
+      o.visible = false;
+      o.frustumCulled = false;
+      highlights.set(key, o);
+      return;
+    }
+    o.castShadow = true;
+    o.receiveShadow = true;
+    o.material.envMapIntensity = 0.9;
+    originalMats.push(o.material);
+    console.log('MESH', o.name, o.material?.name, o.geometry?.attributes?.position?.count);
+  });
+  scene.add(model);
+  window.__dbg = { model, scene, camera, renderer, controls, highlights };
+  window.__pick = (x, y) => {
+    const r = renderer.domElement.getBoundingClientRect();
+    ptr.x = ((x - r.left) / r.width) * 2 - 1;
+    ptr.y = -((y - r.top) / r.height) * 2 + 1;
+    raycaster.setFromCamera(ptr, camera);
+    const hits = raycaster.intersectObjects([...highlights.values()], true);
+    if (!hits.length) return null;
+    return { name: hits[0].object.name.slice(3), world: hits[0].point.toArray() };
+  };
+  window.__select = (name) => { if (selected) setHighlight(selected, false); selected = name; setHighlight(name, true, true); return name; };
+  applyTint();
+  console.log('MODEL bounds', box.min.toArray(), box.max.toArray(), 'scale', s, 'highlights', [...highlights.keys()]);
+}, undefined, (e) => fail('Failed to load model: ' + e));
+
+function applyTint() {
+  if (!model) return;
+  const enabled = document.getElementById('tint').checked;
+  const body = new THREE.Color(document.getElementById('bodyTint').value);
+  const btns = new THREE.Color(document.getElementById('btnTint').value);
+  model.traverse((o) => {
+    if (!o.isMesh || o.name.startsWith('HL_') || !o.material?.color) return;
+    const n = o.material?.name || '';
+    if (n.includes('1011') || n.includes('1002')) o.material.color.copy(body);
+    else if (n.includes('1001')) o.material.color.copy(btns);
+    o.material.color.set(enabled ? o.material.color : 0xffffff);
+  });
+  renderer.render(scene, camera);
+}
+
+function requestRender() { /* dev page renders continuously */ }
+
+function setView(pos, target) {
+  camera.position.set(...pos);
+  controls.target.set(...target);
+  controls.update();
+}
+
+addEventListener('keydown', (e) => {
+  if (e.key === '1') setView([0, 0.16, 1.5], [0, 0, 0.02]);
+  if (e.key === '2') setView([0, 0.16, -1.5], [0, 0, 0.02]);
+  if (e.key === '3') setView([0, 1.6, 0.02], [0, 0, 0.02]);
+  if (e.key.toLowerCase() === 'r') setView([0, 0.22, 1.55], [0, 0, 0.02]);
+  if (e.key.toLowerCase() === 'g') { grid.visible = !grid.visible; ground.visible = grid.visible; }
+});
+
+renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (!model || down) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+  ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  raycaster.setFromCamera(ptr, camera);
+  const hits = raycaster.intersectObjects([...highlights.values()], true);
+  const name = hits.length ? hits[0].object.name.slice(3) : null;
+  if (name !== hovered) {
+    if (hovered && hovered !== selected) setHighlight(hovered, false);
+    hovered = name;
+    if (hovered && hovered !== selected) setHighlight(hovered, true, false);
+    renderer.domElement.style.cursor = hovered ? 'pointer' : 'default';
+  }
+});
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!down || !model || !pickMode) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+  down = null;
+  if (moved > 5) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+  ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  raycaster.setFromCamera(ptr, camera);
+  const hits = raycaster.intersectObjects([...highlights.values()], true);
+  if (hits.length) {
+    const name = hits[0].object.name.slice(3);
+    if (selected) setHighlight(selected, false);
+    selected = name;
+    setHighlight(name, true, true);
+    document.getElementById('pt').textContent = name;
+    document.getElementById('nrm').textContent = 'selected';
+    document.getElementById('mat').textContent = hits[0].object.name;
+    console.log('SELECT', name);
+    return;
+  }
+  const modelHits = raycaster.intersectObject(model, true);
+  if (!modelHits.length) { document.getElementById('pt').textContent = '—'; return; }
+  const h = modelHits[0];
+  const p = h.point, n = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : new THREE.Vector3();
+  document.getElementById('pt').textContent = `${p.x.toFixed(3)}, ${p.y.toFixed(3)}, ${p.z.toFixed(3)}`;
+  document.getElementById('nrm').textContent = `${n.x.toFixed(2)}, ${n.y.toFixed(2)}, ${n.z.toFixed(2)}`;
+  document.getElementById('mat').textContent = h.object.material?.name || h.object.name || '?';
+  marker.position.copy(p);
+  marker.visible = true;
+  console.log('PICK', { world: p.toArray(), normal: n.toArray(), material: h.object.material?.name });
+});
+
+document.getElementById('pick').addEventListener('change', (e) => pickMode = e.target.checked);
+document.getElementById('wire').addEventListener('change', (e) => {
+  if (!model) return;
+  model.traverse((o) => { if (o.isMesh) o.material.wireframe = e.target.checked; });
+});
+document.getElementById('spin').addEventListener('change', (e) => { controls.autoRotate = e.target.checked; controls.autoRotateSpeed = 1.6; });
+document.getElementById('grid').addEventListener('change', (e) => { grid.visible = ground.visible = e.target.checked; });
+document.getElementById('debug').addEventListener('change', (e) => {
+  if (!model) return;
+  let i = 0;
+  model.traverse((o) => {
+    if (!o.isMesh || o.name.startsWith('HL_')) return;
+    if (e.target.checked) {
+      o.material = new THREE.MeshBasicMaterial({ color: debugColors[i % debugColors.length] });
+    } else {
+      o.material = originalMats[i] || o.material;
+    }
+    i++;
+  });
+});
+document.getElementById('flipv').addEventListener('change', (e) => {
+  if (!model) return;
+  model.traverse((o) => {
+    if (!o.isMesh || !o.geometry.attributes.uv) return;
+    const uv = o.geometry.attributes.uv;
+    if (e.target.checked !== !!uv.userData.flipped) {
+      for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+      uv.needsUpdate = true;
+      uv.userData.flipped = e.target.checked;
+    }
+  });
+  renderer.render(scene, camera);
+});
+['tint','bodyTint','btnTint'].forEach(id => document.getElementById(id).addEventListener('input', applyTint));
+['tint'].forEach(id => document.getElementById(id).addEventListener('change', applyTint));
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+let last = performance.now();
+renderer.setAnimationLoop(() => {
+  const now = performance.now();
+  const dt = (now - last) / 1000; last = now;
+  controls.update(dt);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

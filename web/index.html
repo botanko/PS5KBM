@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PS5KBM · PS5 Games keyboard &amp; mouse mapper</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<script>
+  try { if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('is-embedded'); } catch (e) {}
+</script>
+<meta name="description" content="PS5KBM is a local, offline 3D DualSense mapping studio for PS5 Games on PS5.">
+<link rel="icon" type="image/png" href="./assets/icon.png">
+<link rel="stylesheet" href="./css/app.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M7.1 8.1c-1.5 0-2.6.8-3.1 2.2L2.4 15c-.6 1.8.6 3.5 2.4 3.5.9 0 1.6-.4 2.2-1.1l1.5-1.8c.3-.4.8-.6 1.3-.6h6.4c.5 0 1 .2 1.3.6l1.5 1.8c.6.7 1.3 1.1 2.2 1.1 1.8 0 3-1.7 2.4-3.5l-1.6-4.7c-.5-1.4-1.6-2.2-3.1-2.2H7.1Z"/><path d="M8.2 3.6c0-.7.6-1.2 1.2-1.2h5.2c.7 0 1.2.5 1.2 1.2v2.3H8.2V3.6Z" opacity=".55"/><circle cx="8" cy="13" r="1.15" fill="#16121f"/><circle cx="16" cy="13" r="1.15" fill="#16121f"/><path d="M9.4 15.7h5.2" stroke="#16121f" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M8 12h.01M16 12h.01M10 15h4"/><path d="M7.5 9.2c.8-.7 2-.7 2.8 0M13.7 9.2c.8-.7 2-.7 2.8 0" opacity=".55"/></symbol>
+  <symbol id="i-test" viewBox="0 0 24 24"><path d="M13 2 4.8 13.1h6L11 22l8.2-11.1h-6L13 2Z"/></symbol>
+  <symbol id="i-setup" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h5"/></symbol>
+  <symbol id="i-profiles" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="16" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/><path d="M11 8h6M11 12h4"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.6-10.6a2.2 2.2 0 0 0-3.1-3.1L5 15.9 4 20Z"/><path d="m13.5 7.5 3.1 3.1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l.8 13h9.4l.8-13"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 14v6h14v-6"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 16V4M8 12l4 4 4-4"/><path d="M5 14v6h14v-6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-launch" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 13v6H5V5h6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 6.3"/><path d="M4 4v7h7"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/><path d="M12 8v4l3 2"/></symbol>
+  <symbol id="i-front" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 21 3 16l9-5 9 5-9 5Z"/><path d="m3 11 9-5 9 5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 0-4h-.7a2 2 0 0 1 0-4H16a5 5 0 0 0 0-10h-4Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.5" r="1"/><circle cx="15" cy="6.5" r="1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 13v6H5V6h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M6 14h.01M9 14h.01M12 14h6"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 2.5V9M6 9h12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S4 15.5 4 10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.8c0 5.4-8 10.1-8 10.1Z"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h12v5.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5V8Z"/><path d="M16 9.5h1.6a2.4 2.4 0 0 1 0 4.8H16"/><path d="M7 3.5v2M11 3.5v2"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M7.2 7.3A13 13 0 0 1 12 6.5a13 13 0 0 1 4.8.8c1.5 2.2 2.4 4.8 2.6 7.6-1.5 1.3-3.1 2.2-4.8 2.6l-.7-1.3c.8-.2 1.5-.5 2.2-1-3.6 1.6-7.1 1.6-10.7 0 .7.5 1.4.8 2.2 1l-.7 1.3c-1.7-.4-3.3-1.3-4.8-2.6.2-2.8 1.1-5.4 2.6-7.6Z"/><circle cx="9.3" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.3" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m21 4-3.6 15.1-5.1-4.1L9 18l-.9-4.4L21 4Z"/><path d="m21 4-11.9 9.6"/></symbol>
+  <symbol id="i-paypal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3.2a3 3 0 0 1 0 6H10"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+  <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 4h10M7 8h10M15.5 4c0 4-3 6-7 6l7 10"/></symbol>
+</svg>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></div>
+      <div class="brand-copy">
+        <div class="brand-name">PS5<span>KBM</span></div>
+        <div class="brand-sub">PS5 Games · Remote Play mapper</div>
+      </div>
+    </div>
+    <nav class="mode-tabs" aria-label="Studio sections">
+      <button class="mode-tab is-active" data-mode="map" aria-current="page"><svg class="icon"><use href="#i-map"/></svg><span>Map</span></button>
+      <button class="mode-tab" data-mode="test"><svg class="icon"><use href="#i-test"/></svg><span>Test</span></button>
+      <button class="mode-tab" data-mode="setup"><svg class="icon"><use href="#i-setup"/></svg><span>Setup</span></button>
+      <button class="mode-tab" data-mode="profiles"><svg class="icon"><use href="#i-profiles"/></svg><span>Profiles</span></button>
+      <button class="mode-tab" data-mode="guide"><svg class="icon"><use href="#i-guide"/></svg><span>Guide</span></button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="mode-tab support-tab-cta" data-mode="support" aria-label="Support PS5KBM" title="Keep PS5KBM free — support the project"><svg class="icon"><use href="#i-heart"/></svg><span>Support</span></button>
+      <span class="status-pill" id="bridgeStatus" title="Checking the local bridge"><span class="status-dot"></span><span id="bridgeStatusText">Local bridge</span></span>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace mode-map">
+    <div class="map-profile-bar" id="mapProfileBar">
+      <div class="map-profile-inner">
+        <span class="map-profile-label"><span class="eyebrow-dot"></span>Active profile</span>
+        <div class="profile-switcher">
+          <button type="button" class="profile-switch-btn" id="profilePickerBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="profileMenu">
+            <span class="profile-avatar" id="profilePickerAvatar">G</span>
+            <span class="profile-switch-copy">
+              <b id="profilePickerName">GTA VI · Story mode</b>
+              <small id="profilePickerMeta">gta6.ini · 18 of 19 mapped</small>
+            </span>
+            <svg class="icon profile-switch-chevron"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="profile-menu" id="profileMenu" hidden>
+            <div class="profile-menu-head"><span>Switch profile</span><span id="profileMenuCount">1 profile</span></div>
+            <div class="profile-menu-list" id="profileMenuList" role="listbox" aria-label="Profiles"></div>
+            <div class="profile-menu-foot">
+              <button type="button" class="profile-menu-link" id="profileMenuManage"><svg class="icon"><use href="#i-profiles"/></svg>Manage profiles<svg class="icon"><use href="#i-chevron"/></svg></button>
+              <button type="button" class="profile-menu-link" id="profileMenuNew"><svg class="icon"><use href="#i-plus"/></svg>New</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost profile-apply-btn" id="profileApplyBtn" title="Write this profile to MyInput"><svg class="icon"><use href="#i-check"/></svg><span>Apply</span></button>
+        <button type="button" class="btn btn-ghost profile-manage-btn" id="profileManageBtn" title="Manage profiles"><svg class="icon"><use href="#i-profiles"/></svg><span>Manage</span></button>
+      </div>
+    </div>
+
+    <section id="stageView" class="stage-view" aria-label="Interactive controller">
+      <div id="stage" class="stage">
+        <div class="stage-atmosphere"></div>
+        <div class="stage-rings" aria-hidden="true"></div>
+        <div id="canvasHost" class="canvas-host"></div>
+        <svg id="connectorLayer" class="connector-layer" aria-hidden="true"></svg>
+        <div id="calloutLayer" class="callout-layer" role="group" aria-label="Controller controls"></div>
+
+        <div class="stage-hud stage-hud-right">
+          <div class="stage-chip" id="modeChip"><span class="live-dot"></span><span id="modeChipText">Map mode</span></div>
+          <button class="icon-btn subtle" id="labelsBtn" title="Show or hide callout labels" aria-label="Show or hide callout labels"><svg class="icon"><use href="#i-guide"/></svg></button>
+        </div>
+
+        <div class="test-mode-bar" id="testModeBar" hidden>
+          <span class="test-mode-bar-label">Test mode</span>
+          <div class="test-mode-switch" role="group" aria-label="Test mode">
+            <button type="button" class="test-mode-btn is-active" id="testSendBtn" aria-pressed="true">Send</button>
+            <button type="button" class="test-mode-btn" id="testEchoBtn" aria-pressed="false">Echo</button>
+          </div>
+        </div>
+
+        <div class="stage-tools" aria-label="View controls">
+          <button class="tool-btn" id="frontViewBtn" title="Front view"><svg class="icon"><use href="#i-front"/></svg><span>Front</span></button>
+          <button class="tool-btn" id="backViewBtn" title="Back view"><svg class="icon"><use href="#i-back"/></svg><span>Back</span></button>
+          <button class="tool-btn" id="rotateBtn" title="Auto-rotate the controller" aria-pressed="false"><svg class="icon"><use href="#i-rotate"/></svg><span>Spin</span></button>
+          <button class="tool-btn" id="themeBtn" title="Change controller theme"><svg class="icon"><use href="#i-palette"/></svg><span id="themeLabel">Midnight</span></button>
+          <button class="tool-btn" id="resetViewBtn" title="Reset camera"><svg class="icon"><use href="#i-reset"/></svg><span>Reset</span></button>
+        </div>
+
+        <div class="orbit-hint" id="orbitHint"><span class="mouse-glyph"></span>Drag to orbit · scroll to zoom · double-click to reset</div>
+
+        <div class="test-panel" id="testPanel" data-mode="send" hidden>
+          <div class="test-panel-head">
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span id="testModeLabel">Send a control</span></div>
+          </div>
+          <h2 id="testHeading">Click a controller button</h2>
+          <p class="muted" id="testHint">Click a button on the model or a game hotkey below to send it to the PS5 instantly.</p>
+          <div class="test-display" id="testDisplay">
+            <div class="test-key" id="testKey">Select a control</div>
+            <div class="test-assigned" id="testAssigned" hidden></div>
+            <div class="test-route" id="testRoute">Click a controller button or a hotkey chip to send it to the PS5.</div>
+          </div>
+          <div class="test-held" id="testHeld"></div>
+          <div class="test-actions">
+            <button class="btn btn-primary" id="testSequenceBtn"><svg class="icon"><use href="#i-play"/></svg><span id="testActionLabel">Send again</span></button>
+            <button class="btn btn-ghost" id="testResetBtn">Clear</button>
+          </div>
+          <div class="test-hotkeys" id="testHotkeys" hidden>
+            <div class="test-hotkeys-head">Game hotkeys</div>
+            <div class="test-hotkeys-row" id="testHotkeysRow"></div>
+          </div>
+          <div class="test-tip"><svg class="icon"><use href="#i-info"/></svg><span id="testTipText">Connect to your PS5 from the Setup tab before sending test inputs.</span></div>
+        </div>
+
+        <div class="viewer-loader" id="viewerLoader">
+          <div class="loader-orbit"><span></span></div>
+          <div class="loader-title">Loading DualSense</div>
+          <div class="loader-sub" id="loaderSub">Preparing the 3D model…</div>
+          <div class="loader-track"><span id="loaderBar"></span></div>
+        </div>
+
+        <div class="viewer-error" id="viewerError" hidden>
+          <div class="error-icon"><svg class="icon"><use href="#i-alert"/></svg></div>
+          <h2>The 3D preview is unavailable</h2>
+          <p id="viewerErrorText">Your browser could not start WebGL. The mapping editor still works.</p>
+          <button class="btn btn-ghost" id="retryViewerBtn"><svg class="icon"><use href="#i-reset"/></svg><span>Try again</span></button>
+        </div>
+
+        <div class="stage-fallback" id="stageFallback" hidden>
+          <img src="./assets/fallback.png" alt="DualSense controller illustration" onerror="this.style.display='none'">
+          <div class="fallback-label">3D preview unavailable · mapping editor is ready</div>
+        </div>
+      </div>
+
+      <footer class="inspector" id="inspector">
+        <div id="inspectorBody"></div>
+      </footer>
+    </section>
+
+    <button type="button" class="map-scroll-hint" id="mapScrollHint">
+      <span>Camera tuning &amp; hotkeys</span>
+      <svg class="icon"><use href="#i-chevron"/></svg>
+    </button>
+
+    <section id="mapDetails" class="map-details" aria-label="Active profile details">
+      <div class="map-details-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Profile details</div>
+          <h2>Camera feel &amp; hotkeys</h2>
+          <p>Everything here belongs to <b id="mapDetailsActive">GTA VI · Story mode</b> and autosaves to <code id="mapDetailsFile">gta6.ini</code>.</p>
+        </div>
+        <div class="map-details-actions">
+          <button type="button" class="btn btn-ghost btn-small" id="mapTopBtn"><svg class="icon"><use href="#i-back"/></svg><span>Controller</span></button>
+          <button type="button" class="btn btn-ghost btn-small" id="mapDetailsApplyBtn"><svg class="icon"><use href="#i-check"/></svg><span>Apply .ini</span></button>
+          <button type="button" class="btn btn-ghost btn-small" id="mapDetailsManageBtn"><svg class="icon"><use href="#i-profiles"/></svg><span>Manage profiles</span></button>
+        </div>
+      </div>
+
+      <div class="map-details-grid">
+        <article class="card setup-card tuning-card">
+          <div class="card-head">
+            <div class="card-icon"><svg class="icon"><use href="#i-test"/></svg></div>
+            <div><h2>Camera tuning</h2><p>Adjust how mouse movement becomes right-stick motion.</p></div>
+            <div class="tuning-actions">
+              <span class="autosave-note" id="tuningSaveState">Auto-saves</span>
+              <button class="btn btn-ghost btn-small" id="resetTuningBtn">Reset</button>
+            </div>
+          </div>
+          <div class="tuning-grid">
+            <div class="slider-field">
+              <div class="slider-label"><span>Aim speed</span><output id="aimSpeedOut">5.00×</output></div>
+              <input id="aimSpeed" type="range" min="0.1" max="10" step="0.05" value="5">
+              <div class="field-hint">Higher turns the camera faster. 5.00 is the tuned default; raise it in small steps if aim still feels slow, or lower it if flicks overshoot.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Full-stick speed</span><output id="maxSpeedOut">4000 counts/s</output></div>
+              <input id="maxSpeed" type="range" min="200" max="5000" step="50" value="4000">
+              <div class="field-hint">Mouse speed that counts as a full stick push at 1.00× Aim speed. 4000 is the full-stick reference; at 5.00× aim speed full stick arrives at 800 counts/s.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Response curve</span><output id="responseExponentOut">0.80</output></div>
+              <input id="responseExponent" type="range" min="0.25" max="3" step="0.05" value="0.8">
+              <div class="field-hint">Below 1.0 boosts slow mouse movement. 1.0 is linear; above 1.0 is finer at low speed.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Smoothing</span><output id="smoothingOut">4 ms</output></div>
+              <input id="smoothing" type="range" min="0" max="60" step="1" value="4">
+              <div class="field-hint">Higher values steady the camera but add a little lag. 4 ms is a good aim default.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Precise look</span><output id="preciseSensitivityOut">1.00</output></div>
+              <input id="preciseSensitivity" type="range" min="0.05" max="1" step="0.05" value="1">
+              <div class="field-hint">Aim scale while holding the <b>Precise look</b> hotkey. 1.00 is the tuned default and leaves aim unchanged; lower it for a slow-look key. Mouse buttons never slow aim.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Deadzone</span><output id="deadzoneOut">0</output></div>
+              <input id="deadzone" type="range" min="0" max="1000" step="1" value="0">
+              <div class="field-hint">Mouse speed ignored before the response curve. 0 keeps every mouse movement; raise it only to cancel hand jitter.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Stick floor</span><output id="stickFloorOut">0.20</output></div>
+              <input id="stickFloor" type="range" min="0" max="0.9" step="0.01" value="0.20">
+              <div class="field-hint">Minimum stick output once movement passes the threshold. 0.20 keeps fine aim above the game's own stick deadzone.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Walk strength</span><output id="walkStrengthOut">0.50</output></div>
+              <input id="walkStrength" type="range" min="0.05" max="1" step="0.05" value="0.50">
+              <div class="field-hint">Left-stick scale while holding the <b>Walk modifier</b> hotkey.</div>
+            </div>
+            <label class="slider-field check-field">
+              <span class="slider-label"><span>Invert vertical aim</span></span>
+              <span class="check-line"><input id="invertY" type="checkbox"> <span>Flip mouse up/down</span></span>
+              <div class="field-hint">Useful if the camera feels inverted.</div>
+            </label>
+          </div>
+        </article>
+
+        <article class="card setup-card hotkeys-card">
+          <div class="card-head">
+            <div class="card-icon"><svg class="icon"><use href="#i-keyboard"/></svg></div>
+            <div><h2>Hotkeys</h2><p>Shortcuts that toggle mappings and change aim.</p></div>
+          </div>
+          <div class="hotkey-grid">
+            <div class="hotkey-field">
+              <span class="hotkey-name">Enable / disable</span>
+              <button class="key-button" id="enableKeyBtn" type="button" title="Click, then press a key or mouse button"><kbd id="enableKeyLabel">MMB</kbd></button>
+              <p>Turn all mappings on or off while the stream is focused.</p>
+            </div>
+            <div class="hotkey-field">
+              <span class="hotkey-name">Freeze camera</span>
+              <button class="key-button" id="freezeKeyBtn" type="button" title="Click, then press a key"><kbd id="freezeKeyLabel">V</kbd></button>
+              <p>Hold to stop aim input and pin the camera in place.</p>
+            </div>
+            <div class="hotkey-field">
+              <span class="hotkey-name">Drive toggle</span>
+              <button class="key-button" id="driveKeyBtn" type="button" title="Click, then press a key"><kbd id="driveKeyLabel">CapsLock</kbd></button>
+              <p>Switch W/S between walking and gas/brake.</p>
+            </div>
+            <div class="hotkey-field">
+              <span class="hotkey-name">Precise look</span>
+              <button class="key-button" id="preciseKeyBtn" type="button" title="Click, then press a key"><kbd id="preciseKeyLabel">LAlt</kbd></button>
+              <p>Hold for a slower aim scale set under camera tuning.</p>
+            </div>
+            <div class="hotkey-field">
+              <span class="hotkey-name">Walk modifier</span>
+              <button class="key-button" id="walkKeyBtn" type="button" title="Click, then press a key"><kbd id="walkKeyLabel">Z</kbd></button>
+              <p>Hold to slow the left stick for careful movement.</p>
+            </div>
+          </div>
+          <div class="hotkeys-hint">Click a key, then press the key you want. The enable key also accepts a mouse button. Changes are written to the active profile automatically.</div>
+        </article>
+
+        <article class="card setup-card vehicle-card">
+          <div class="card-head">
+            <div class="card-icon"><svg class="icon"><use href="#i-mouse"/></svg></div>
+            <div><h2>Vehicle mode</h2><p>Mouse buttons get a second meaning in a vehicle.</p></div>
+            <div class="tuning-actions"><span class="autosave-note">Auto-saves</span></div>
+          </div>
+          <div class="vehicle-grid">
+            <div class="slider-field">
+              <div class="slider-label"><span>Vehicle mode key</span></div>
+              <button class="key-button" id="vehicleKeyBtn" type="button" title="Click, then press a key"><kbd id="vehicleKeyLabel">B</kbd></button>
+              <div class="field-hint">Press once when you get in a vehicle; press again when you get out. Read directly by the plugin, so it works while aiming.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Left click in vehicle</span></div>
+              <select id="vehicleLeftButton" class="select-input" aria-label="Left click in vehicle"></select>
+              <div class="field-hint">Default R1. On foot, left click stays R2.</div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>Right click in vehicle</span></div>
+              <select id="vehicleRightButton" class="select-input" aria-label="Right click in vehicle"></select>
+              <div class="field-hint">Default None. Right click is often aim after you get out.</div>
+            </div>
+            <label class="slider-field check-field">
+              <span class="slider-label"><span>Leave on Triangle</span></span>
+              <span class="check-line"><input id="vehicleExitOnInteract" type="checkbox" checked> <span>Turn vehicle mode off when you press Triangle (exit vehicle)</span></span>
+              <div class="field-hint">Uses the Triangle binding from the Map tab.</div>
+            </label>
+            <label class="slider-field check-field">
+              <span class="slider-label"><span>Sound</span></span>
+              <span class="check-line"><input id="vehicleBeep" type="checkbox"> <span>Beep when vehicle mode changes</span></span>
+              <div class="field-hint">Useful when you cannot see the app.</div>
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="profilesView" class="page-view" hidden>
+      <div class="page-wrap profiles-wrap">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Profile library</div>
+            <h1>Your controller profiles</h1>
+            <p>Give every game its own mappings, hotkeys, camera feel and stream settings. Switching on the Map tab is instant; every edit autosaves.</p>
+          </div>
+          <div class="profiles-heading-actions">
+            <button type="button" class="btn btn-ghost" id="profilesImportBtn"><svg class="icon"><use href="#i-import"/></svg><span>Import JSON</span></button>
+            <button type="button" class="btn btn-primary" id="newProfileBtn"><svg class="icon"><use href="#i-plus"/></svg><span>New profile</span></button>
+          </div>
+        </div>
+
+        <div class="profile-grid" id="profileGrid"></div>
+
+        <div class="profiles-footnote">
+          <svg class="icon"><use href="#i-shield"/></svg>
+          <span>Profiles live on this PC only. Export a profile as JSON before reinstalling or moving PS5KBM to another machine. Deleting a profile never touches another profile's <code>.ini</code>.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="setupView" class="page-view" hidden>
+      <div class="page-wrap setup-wrap">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>One-time setup</div>
+            <h1>Connect the pieces</h1>
+            <p>Chiaki-ng, MyInput and the mouseaim plugin are bundled with PS5KBM. There is nothing to download and no paths to set; map your controls and launch the stream.</p>
+          </div>
+          <div class="heading-badge"><svg class="icon"><use href="#i-shield"/></svg><span>Local &amp; offline</span></div>
+        </div>
+
+        <div class="quickstart">
+          <div class="quickstart-step"><span>01</span><div><b>Start your PS5</b><p>Remote Play enabled, console registered in chiaki-ng.</p></div></div>
+          <div class="quickstart-arrow"><svg class="icon"><use href="#i-chevron"/></svg></div>
+          <div class="quickstart-step"><span>02</span><div><b>Map or tune anything</b><p>Mappings, hotkeys, and camera tuning save automatically.</p></div></div>
+          <div class="quickstart-arrow"><svg class="icon"><use href="#i-chevron"/></svg></div>
+          <div class="quickstart-step"><span>03</span><div><b>Apply &amp; launch</b><p>Close chiaki-ng, then use the launch button below. Press the enable key in-game.</p></div></div>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-columns">
+            <div class="setup-col">
+              <article class="card setup-card">
+                <div class="card-head">
+                  <div class="card-icon"><svg class="icon"><use href="#i-save"/></svg></div>
+                  <div><h2>Active profile</h2><p>Mappings, hotkeys and tuning for the profile in play.</p></div>
+                </div>
+                <div class="active-profile-line">
+                  <span class="active-profile-mark"><svg class="icon"><use href="#i-profiles"/></svg></span>
+                  <div>
+                    <b id="setupActiveName">GTA VI · Story mode</b>
+                    <small id="setupActiveFile">gta6.ini · 18 of 19 mapped</small>
+                  </div>
+                </div>
+                <div class="profile-summary" id="profileSummary"></div>
+                <div class="button-row">
+                  <button class="btn btn-primary" id="saveIniBtn"><svg class="icon"><use href="#i-save"/></svg><span>Save MyInput profile</span></button>
+                  <button class="btn btn-ghost" data-open-profiles><svg class="icon"><use href="#i-profiles"/></svg><span>Manage profiles</span></button>
+                </div>
+              </article>
+            </div>
+
+            <div class="setup-col">
+              <article class="card setup-card">
+                <div class="card-head">
+                  <div class="card-icon"><svg class="icon"><use href="#i-setup"/></svg></div>
+                  <div><h2>chiaki-ng settings</h2><p>Applied to your user registry with a backup.</p></div>
+                </div>
+                <div class="segmented" role="group" aria-label="chiaki-ng stream mode">
+                  <button data-chiaki-audio="controls"><span>Controls-only</span><small>Lowest resource use</small></button>
+                  <button data-chiaki-audio="full" class="is-active"><span>Full stream</span><small>Video + audio</small></button>
+                </div>
+                <div class="field">
+                  <label>Stream quality (full stream)</label>
+                  <div class="segmented compact three" role="group" aria-label="chiaki-ng stream quality">
+                    <button data-stream-quality="1080p60" class="is-active"><span>1080p60</span><small>15 Mbps</small></button>
+                    <button data-stream-quality="720p60"><span>720p60</span><small>8 Mbps</small></button>
+                    <button data-stream-quality="540p60"><span>540p60</span><small>4 Mbps</small></button>
+                  </div>
+                  <div class="field-hint">Applied to local and remote presets. 1080p60 is recommended on a wired or strong 5 GHz LAN.</div>
+                </div>
+                <div class="field">
+                  <label>Keyboard keymap</label>
+                  <div class="segmented compact" role="group" aria-label="chiaki-ng keyboard keymap">
+                    <button data-keymap-mode="clean" class="is-active"><span>Clean</span><small>Touchpad only</small></button>
+                    <button data-keymap-mode="spares"><span>F-key spares</span><small>Guide layout</small></button>
+                  </div>
+                  <div class="field-hint" id="keymapHint">Clean prevents chiaki-ng from double-firing keys that MyInput already consumes.</div>
+                </div>
+                <div class="field">
+                  <label>Cursor during stream</label>
+                  <div class="segmented compact" role="group" aria-label="chiaki-ng stream cursor">
+                    <button data-chiaki-cursor="show" class="is-active"><span>Show</span><small>Visible pointer</small></button>
+                    <button data-chiaki-cursor="hide"><span>Hide</span><small>Immersive play</small></button>
+                  </div>
+                  <div class="field-hint">PS5KBM keeps the pointer visible over the stream by default. Choose Hide to let chiaki-ng blank it for immersive play.</div>
+                </div>
+                <div class="notice notice-soft"><svg class="icon"><use href="#i-info"/></svg><span>Close chiaki-ng before applying settings. It writes its in-memory settings back to the registry on exit.</span></div>
+                <div class="button-row">
+                  <button class="btn btn-primary" id="applyChiakiBtn"><svg class="icon"><use href="#i-check"/></svg><span>Apply settings</span></button>
+                  <button class="btn btn-ghost" id="restoreChiakiBtn" disabled><svg class="icon"><use href="#i-reset"/></svg><span>Restore backup</span></button>
+                </div>
+                <div class="field-status" id="chiakiApplyStatus"></div>
+              </article>
+
+              <article class="card setup-card launch-card">
+                <div class="card-head">
+                  <div class="card-icon accent"><svg class="icon"><use href="#i-launch"/></svg></div>
+                  <div><h2>Ready to play</h2><p>Apply chiaki settings and launch in one step.</p></div>
+                </div>
+                <div class="launch-checklist">
+                  <div class="check-row" data-check="myinput"><span class="check-mark"><svg class="icon"><use href="#i-check"/></svg></span><span>Bundled MyInput found</span></div>
+                  <div class="check-row" data-check="plugin"><span class="check-mark"><svg class="icon"><use href="#i-check"/></svg></span><span>mouseaim plugin installed</span></div>
+                  <div class="check-row" data-check="chiaki"><span class="check-mark"><svg class="icon"><use href="#i-check"/></svg></span><span>Bundled chiaki-ng found</span></div>
+                  <div class="check-row" data-check="config"><span class="check-mark"><svg class="icon"><use href="#i-check"/></svg></span><span>MyInput profile saved</span></div>
+                  <div class="check-row" data-check="registry"><span class="check-mark"><svg class="icon"><use href="#i-check"/></svg></span><span>chiaki-ng settings applied</span></div>
+                </div>
+                <div class="launch-note"><span class="status-dot"></span><span id="launchNote">Close chiaki-ng before launching.</span></div>
+                <button class="btn btn-launch" id="launchBtn"><svg class="icon"><use href="#i-play"/></svg><span>Apply &amp; launch MyInput + chiaki-ng</span></button>
+                <div class="launch-sub">MyInput will inject into chiaki-ng. Press your enable key in-game to activate the mapping.</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guideView" class="page-view" hidden>
+      <div class="page-wrap guide-wrap">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>The recipe</div>
+            <h1>Play PS5 Games with keyboard &amp; mouse</h1>
+            <p>The tools are already bundled, and mapping changes save automatically. Use the <b>Map</b> tab to remap any button, keep a setup per game in <b>Profiles</b>, then launch and play.</p>
+          </div>
+          <div class="heading-badge"><svg class="icon"><use href="#i-guide"/></svg><span>Setup guide</span></div>
+        </div>
+
+        <div class="chain-card card">
+          <div class="chain-node"><span class="chain-icon"><svg class="icon"><use href="#i-keyboard"/></svg></span><b>Keyboard + mouse</b><small>Your input</small></div>
+          <div class="chain-link"><span></span><em>hooks</em></div>
+          <div class="chain-node"><span class="chain-icon accent"><svg class="icon"><use href="#i-test"/></svg></span><b>MyInput + mouseaim</b><small>smooth virtual pad</small></div>
+          <div class="chain-link"><span></span><em>SDL</em></div>
+          <div class="chain-node"><span class="chain-icon"><svg class="icon"><use href="#i-map"/></svg></span><b>chiaki-ng</b><small>Remote Play</small></div>
+          <div class="chain-link"><span></span><em>stream</em></div>
+          <div class="chain-node"><span class="chain-icon"><svg class="icon"><use href="#i-logo"/></svg></span><b>PS5</b><small>sees a controller</small></div>
+        </div>
+
+        <div class="guide-grid">
+          <article class="card guide-card">
+            <div class="guide-number">01</div>
+            <h2>Prepare the console</h2>
+            <ul class="check-list">
+              <li>PS5: <b>Settings → System → Remote Play → Enable Remote Play</b>.</li>
+              <li>Register the console in chiaki-ng with the 8-digit PIN (launch it from Setup).</li>
+              <li>Sign in to the same PSN account in chiaki-ng.</li>
+              <li>For wake-from-rest, enable <b>Stay Connected to the Internet</b>.</li>
+            </ul>
+          </article>
+          <article class="card guide-card">
+            <div class="guide-number">02</div>
+            <h2>Everything is included</h2>
+            <ul class="check-list">
+              <li>Chiaki-ng, MyInput and the <code>mouseaim</code> plugin are already inside the PS5KBM folder.</li>
+              <li>Keep the PS5KBM folder together; moving only the exe breaks the bundle.</li>
+              <li>The app finds both tools beside <code>PS5KBM.exe</code> and installs the plugin automatically.</li>
+            </ul>
+          </article>
+          <article class="card guide-card">
+            <div class="guide-number">03</div>
+            <h2>Map, launch, play</h2>
+            <ul class="check-list">
+              <li>Click a button or label in <b>Map</b>; press the key or mouse button you want.</li>
+              <li>Mappings, hotkeys and camera tuning save to the active profile automatically. There is no separate Save step.</li>
+              <li>Use <b>Profiles</b> to duplicate, rename, import or export a setup. The switcher at the top of <b>Map</b> changes profiles instantly.</li>
+              <li>Close chiaki-ng, then press <b>Apply &amp; launch</b> in Setup once to apply chiaki-ng settings and start both tools. After that, <b>Apply &amp; launch</b> in Setup starts them directly.</li>
+              <li>In-game press the enable key (<kbd data-hotkey="enableToggleInput">MMB</kbd>) to activate the mapping.</li>
+            </ul>
+          </article>
+          <article class="card guide-card">
+            <div class="guide-number">04</div>
+            <h2>Mouse feel</h2>
+            <ul class="check-list">
+              <li>Disable Windows <b>Enhance pointer precision</b>.</li>
+              <li>Use a 500–1000 Hz mouse polling rate if available.</li>
+              <li>Tune <b>Aim speed</b>, <b>Response curve</b> and <b>Smoothing</b> in <b>Map → Camera tuning</b>, below the controller. Changes save automatically. Higher aim speed = faster camera; lower smoothing = less lag.</li>
+              <li>Hold <kbd data-hotkey="preciseInput">LAlt</kbd> for precise aim after setting <b>Precise look</b> below 1.00. Mouse buttons keep their normal game action and never slow the camera.</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="card guide-card guide-troubleshooting">
+          <h2>Troubleshooting</h2>
+          <details open><summary>Nothing happens in-game</summary><p>Mappings start disabled. Focus (click inside) the chiaki-ng (stream) window and press <kbd data-hotkey="enableToggleInput">MMB</kbd></p></details>
+          <details><summary>The touchpad key does nothing</summary><p>chiaki-ng needs <code>keyboard_enabled = 1</code>. Close chiaki-ng, press <b>Apply settings</b> in Setup (or <b>Apply &amp; launch</b>), then start it again.</p></details>
+          <details><summary>Keys fire twice / extra buttons</summary><p>Use the <b>Clean</b> chiaki keymap mode. It removes chiaki-ng's default key bindings while keeping the touchpad key active.</p></details>
+          <details><summary>Camera still feels slow</summary><p>Raise <b>Aim speed</b> in small steps. A <b>Response curve</b> below 1.0 makes slow mouse movement turn more, which helps precise aim feel less dead. Confirm the <b>mouseaim plugin installed</b> check is green. If the stick already reaches full deflection and it still feels slow, raise GTA VI's in-game look/aim sensitivity and aim acceleration. The mapper cannot exceed a full right-stick push.</p></details>
+          <details><summary>Camera is twitchy or drifts</summary><p>Lower <b>Aim speed</b>, raise <b>Deadzone</b> slightly to stop drift, and confirm the <b>mouseaim plugin installed</b> check is green. If the profile still contains old <code>Mouse.*</code> lines, delete that profile's <code>.ini</code> and change any mapping; the file is regenerated automatically.</p></details>
+          <details><summary>The stream (game) window disappears on docking/undocking</summary><p>Stop and relaunch chiaki-ng (stream).</p></details> 
+          <details><summary>Launch says the bundled tools are missing</summary><p>The PS5KBM folder was moved or partially deleted. Re-extract the complete portable folder so <code>PS5KBM.exe</code>, <code>chiaki-ng-Win</code> and <code>MyInput_Windows</code> stay together.</p></details>
+        </article>
+
+        <div class="guide-footer">
+          <div><b>Not affiliated with Sony or Rockstar Games.</b> DualSense and PlayStation are trademarks of Sony Interactive Entertainment. GTA is a trademark of Take-Two Interactive. The 3D model is included for this local companion utility. chiaki-ng (AGPLv3) and MyInput (MIT) are bundled with this portable app under their open-source licenses; see <code>THIRD-PARTY-NOTICES.txt</code>.</div>
+          <div class="footer-links">
+            <a href="https://github.com/chiaki-ng/chiaki-ng" target="_blank" rel="noopener">chiaki-ng <svg class="icon inline"><use href="#i-external"/></svg></a>
+            <a href="https://github.com/thisismypassport/myinput" target="_blank" rel="noopener">MyInput <svg class="icon inline"><use href="#i-external"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="supportView" class="page-view" hidden>
+      <div class="page-wrap support-wrap">
+        <article class="support-hero">
+          <div class="support-hero-main">
+            <div class="support-kicker"><span class="eyebrow-dot"></span>Support the creator</div>
+            <h1>You got your aim back.<br><span>Help me keep it free.</span></h1>
+            <p class="support-hero-lede">PS5KBM turns your keyboard and mouse into DualSense input for PS5, no extra hardware, no ads, no paywall. If it made your setup better, a small contribution keeps the updates coming.</p>
+
+            <div class="support-hero-actions">
+              <a class="support-cta support-cta-yt" href="https://www.youtube.com/channel/UCmCpDIy3nWfyjO0NURyoanA/join" data-support="youtubeJoin" target="_blank" rel="noopener">
+                <span class="support-cta-icon"><svg class="icon"><use href="#i-youtube"/></svg></span>
+                <span class="support-cta-copy"><b>Join on YouTube</b><small>Monthly membership · cancel anytime</small></span>
+                <svg class="icon support-cta-arrow"><use href="#i-external"/></svg>
+              </a>
+              <a class="support-cta support-cta-once" href="#support-options">
+                <span class="support-cta-icon"><svg class="icon"><use href="#i-heart"/></svg></span>
+                <span class="support-cta-copy"><b>More ways to support</b><small>GitHub, PayPal or UPI</small></span>
+                <svg class="icon support-cta-arrow"><use href="#i-chevron"/></svg>
+              </a>
+            </div>
+
+            <div class="support-tiny">
+              <span class="support-tiny-amount"><b>Every</b><b>$</b>counts</span>
+              <span>Small amounts from enough people are what keep this project alive.</span>
+            </div>
+            <div class="support-secure"><svg class="icon"><use href="#i-shield"/></svg><span>Payments happen on GitHub, YouTube, PayPal or your UPI app. PS5KBM never sees your payment details.</span></div>
+
+            <div class="support-proof">
+              <img class="support-proof-avatar" src="./assets/botanko-logo.png" alt="">
+              <div><b>4.9K+ gamers</b> follow Botanko Gaming on YouTube</div>
+            </div>
+          </div>
+
+          <aside class="support-impact">
+            <div class="support-impact-eyebrow">What your support pays for</div>
+            <h2>Real hours. Real testing.<br>Zero ads.</h2>
+            <ul class="support-impact-list">
+              <li>
+                <span class="support-impact-icon"><svg class="icon"><use href="#i-coffee"/></svg></span>
+                <div><b>Late-night dev time</b><p>New mappings, smoother aim, and fixes that do not ship themselves.</p></div>
+              </li>
+              <li>
+                <span class="support-impact-icon"><svg class="icon"><use href="#i-test"/></svg></span>
+                <div><b>AI Tokens</b><p>Helps ship updates and new features faster.</p></div>
+              </li>
+              <li>
+                <span class="support-impact-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+                <div><b>Staying independent</b><p>No ads, no sponsored presets, and no selling your data.</p></div>
+              </li>
+            </ul>
+            <div class="support-impact-foot">Support is optional. It never unlocks or changes a feature.</div>
+          </aside>
+        </article>
+
+        <div class="support-section-head" id="support-options">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Choose your way</div>
+            <h2>Four ways to support</h2>
+          </div>
+        </div>
+
+        <article class="card support-option support-option-featured">
+          <div class="support-option-body">
+            <div class="support-option-tag">Best for steady updates</div>
+            <div class="support-option-head">
+              <span class="support-option-icon is-youtube"><svg class="icon"><use href="#i-youtube"/></svg></span>
+              <div><h2>YouTube Membership</h2><p>Monthly support + channel perks</p></div>
+            </div>
+            <p class="support-option-copy">Join the channel and support PS5KBM every month. You get the member badge and whatever members-only perks are live on the channel, and you help keep the PS5KBM guides coming.</p>
+            <div class="support-option-actions">
+              <a class="support-btn is-youtube" href="https://www.youtube.com/channel/UCmCpDIy3nWfyjO0NURyoanA/join" data-support="youtubeJoin" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-youtube"/></svg><span>Join on YouTube</span><svg class="icon"><use href="#i-external"/></svg>
+              </a>
+              <span class="support-option-note">Billing handled by YouTube · cancel anytime</span>
+            </div>
+          </div>
+          <div class="support-option-side">
+            <div class="support-yt-stats">
+              <div class="support-yt-stat"><b>4.9K+</b><span>subscribers</span></div>
+              <div class="support-yt-stat"><b>200+</b><span>videos</span></div>
+            </div>
+            <div class="support-yt-perk"><svg class="icon"><use href="#i-check"/></svg><span>Member badge and channel perks</span></div>
+            <div class="support-yt-perk"><svg class="icon"><use href="#i-check"/></svg><span>Supports the channel and PS5KBM</span></div>
+            <div class="support-yt-perk"><svg class="icon"><use href="#i-check"/></svg><span>Recurring support I can plan around</span></div>
+          </div>
+        </article>
+
+        <article class="card support-option support-github-panel" id="support-github">
+          <div class="support-github-body">
+            <div class="support-option-head">
+              <span class="support-option-icon is-github"><svg class="icon"><use href="#i-github"/></svg></span>
+              <div><h2>GitHub Sponsors</h2><p>International · monthly or one-time</p></div>
+            </div>
+            <p class="support-option-copy">Sponsor PS5KBM from anywhere in the world. Pick a monthly tier or a one-time amount, and GitHub handles the payment securely.</p>
+            <div class="support-option-actions">
+              <a class="support-btn is-github" href="https://github.com/sponsors/botanko" data-support="githubSponsors" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-github"/></svg><span>Sponsor on GitHub</span><svg class="icon"><use href="#i-external"/></svg>
+              </a>
+              <span class="support-option-note">Secure checkout by GitHub · cancel anytime</span>
+            </div>
+          </div>
+          <div class="support-github-card">
+            <iframe id="githubSponsorCard" src="https://github.com/sponsors/botanko/card" title="Sponsor botanko on GitHub Sponsors" height="225" width="600" style="border: 0;" loading="lazy"></iframe>
+          </div>
+        </article>
+
+        <div class="support-grid">
+          <article class="card support-option support-paypal-panel" id="support-paypal">
+            <div class="support-option-head">
+              <span class="support-option-icon is-paypal"><svg class="icon"><use href="#i-paypal"/></svg></span>
+              <div><h2>One-time · PayPal</h2><p>International · no account needed.</p></div>
+            </div>
+            <p class="support-option-copy">Send a one-time thank-you from almost anywhere. You choose the amount. <b>Every single $ helps</b>.</p>
+            <div class="support-option-actions">
+              <a class="support-btn is-paypal" href="https://www.paypal.com/ncp/payment/3JNPAANP95NRY" data-support="paypal" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-paypal"/></svg><span>Support with PayPal</span><svg class="icon"><use href="#i-external"/></svg>
+              </a>
+              <span class="support-option-note">Secure checkout · the app never sees your payment details</span>
+            </div>
+            <div class="support-qr-inline">
+              <div class="qr-frame is-paypal"><img src="./assets/paypal-qr.png" alt="PayPal support QR code"></div>
+              <div><b>On your phone?</b><p>Scan to open the same PayPal page.</p></div>
+            </div>
+          </article>
+
+          <article class="card support-option support-upi-panel" id="support-upi">
+            <div class="support-option-head">
+              <span class="support-option-icon is-upi"><svg class="icon"><use href="#i-rupee"/></svg></span>
+              <div><h2>One-time · UPI</h2><p>India · any UPI app</p></div>
+            </div>
+            <p class="support-option-copy">The easiest way to support from India. Pay with GPay, PhonePe, Paytm or any UPI app.<b> Every single ₹ helps</b>.</p>
+            <div class="upi-id-row">
+              <span class="upi-label">UPI ID</span>
+              <code id="upiId" data-support="upiId">yb.botanko0001@sbi</code>
+              <button class="btn btn-ghost btn-small" id="copyUpiBtn" type="button"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+            </div>
+            <div class="support-note"><svg class="icon"><use href="#i-shield"/></svg><span>Payments go directly to Botanko Gaming through your UPI app. Check the ID before confirming.</span></div>
+            <div class="support-qr-inline">
+              <div class="qr-frame is-upi"><img id="upiQr" src="./assets/upi-qr.jpg" alt="UPI QR code for yb.botanko0001@sbi"></div>
+              <div><b>Scan with any UPI app</b><p>Check the UPI ID before you confirm.</p></div>
+            </div>
+          </article>
+        </div>
+
+
+        <article class="card support-story">
+          <div class="support-story-media">
+            <img src="./assets/botanko-logo.png" alt="Botanko Gaming logo">
+            <div class="support-story-sign">Botanko Gaming<br><span>PS5KBM developer</span></div>
+          </div>
+
+          <div class="support-story-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Why this exists</div>
+
+            <h2>Built out of curiosity. Shared because it might help someone else.</h2>
+
+            <p>I wanted to play PS5 games with a mouse and keyboard without investing in a bunch of extra hardware. Since Remote Play only understands a DualSense controller, I built a local mapper that translates keyboard and mouse input into controller inputs.</p>
+
+            <p>PS5KBM is free to use, with no ads, sponsored presets, subscriptions or locked features. It runs locally.</p>
+
+            <p class="support-story-quote">Enjoying PS5KBM? If you'd like to help it grow and improve, your support is always appreciated. There's absolutely no expectation. Whether you contribute, share it with someone or simply enjoy playing, I'm glad it's useful to you.</p>
+          </div>
+        </article>
+
+
+        <div class="support-section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Not able to donate? That is okay</div>
+            <h2>Free ways to help just as much</h2>
+          </div>
+          <p>Following, reporting bugs and helping another player all make the project stronger.</p>
+        </div>
+
+        <div class="social-grid support-social-grid">
+          <a class="social-tile is-youtube" href="https://www.youtube.com/@BotankoGaming" data-support="youtubeChannel" target="_blank" rel="noopener" aria-label="Botanko Gaming on YouTube">
+            <span class="social-icon"><svg class="icon"><use href="#i-youtube"/></svg></span>
+            <span class="social-name">Subscribe on YouTube</span>
+            <span class="social-handle">4.9K+ subscribers · guides and gameplay</span>
+            <span class="social-visit">Open channel <svg class="icon"><use href="#i-external"/></svg></span>
+          </a>
+          <a class="social-tile is-discord" href="https://discord.gg/4MMhS9ZTwW" data-support="discord" target="_blank" rel="noopener" aria-label="Join the Botanko Gaming Discord">
+            <span class="social-icon"><svg class="icon"><use href="#i-discord"/></svg></span>
+            <span class="social-name">Join the Discord</span>
+            <span class="social-handle">Report bugs, share profiles, get help</span>
+            <span class="social-visit">Join server <svg class="icon"><use href="#i-external"/></svg></span>
+          </a>
+          <a class="social-tile is-telegram" href="https://t.me/BotankoGaming" data-support="telegram" target="_blank" rel="noopener" aria-label="Botanko Gaming on Telegram">
+            <span class="social-icon"><svg class="icon"><use href="#i-telegram"/></svg></span>
+            <span class="social-name">Follow on Telegram</span>
+            <span class="social-handle">@BotankoGaming · updates</span>
+            <span class="social-visit">Open channel <svg class="icon"><use href="#i-external"/></svg></span>
+          </a>
+          <a class="social-tile is-instagram" href="https://instagram.com/botankogaming" data-support="instagram" target="_blank" rel="noopener" aria-label="Botanko Gaming on Instagram">
+            <span class="social-icon"><svg class="icon"><use href="#i-instagram"/></svg></span>
+            <span class="social-name">Follow on Instagram</span>
+            <span class="social-handle">@botankogaming · clips</span>
+            <span class="social-visit">Visit profile <svg class="icon"><use href="#i-external"/></svg></span>
+          </a>
+        </div>
+        <p class="support-free-note"><b>The best free support?</b> Tell one friend who plays PS5 with a controller. That is how this project finds the people who need it.</p>
+
+        <div class="support-footer">
+          <div>Payments are handled by GitHub, PayPal, YouTube or your UPI app, this app never sees your payment details.</div>
+          <div class="support-thanks">Every contribution counts. <span>Thank you.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="profileDialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profileDialogTitle" aria-describedby="profileDialogDesc">
+    <div class="modal-head">
+      <div class="card-icon"><svg class="icon"><use href="#i-profiles"/></svg></div>
+      <div>
+        <h2 id="profileDialogTitle">New profile</h2>
+        <p id="profileDialogDesc">Start from the built-in GTA VI mappings, then personalise it on the Map tab.</p>
+      </div>
+      <button type="button" class="icon-btn" id="profileDialogClose" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div id="profileDialogField">
+        <div class="field">
+          <label for="profileDisplayInput">Display name</label>
+          <input id="profileDisplayInput" type="text" maxlength="80" spellcheck="false" autocomplete="off" placeholder="GTA VI · Story mode">
+        </div>
+        <div class="field">
+          <label for="profileFileInput">MyInput file name</label>
+          <div class="field-row">
+            <input id="profileFileInput" type="text" maxlength="48" spellcheck="false" autocomplete="off" placeholder="gta6">
+            <span class="input-suffix">.ini</span>
+          </div>
+          <div class="field-hint">Saved as <code id="profileFilePreview">gta6.ini</code> in the bundled MyInput <code>Configs</code> folder. Letters, numbers and dashes are safest.</div>
+        </div>
+      </div>
+      <div class="notice notice-soft" id="profileDialogNotice"><svg class="icon"><use href="#i-info"/></svg><span>The GTA VI default is a starting point. Every mapping, hotkey and tuning value can be changed.</span></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="profileDialogCancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="profileDialogConfirm">Create profile</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+
+<script type="module" src="./js/app.js?v=1"></script>
+</body>
+</html>
